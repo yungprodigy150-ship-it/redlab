@@ -132,7 +132,7 @@ const html = `<!doctype html>
       <a href="#handbook">Handbook</a>
       <a href="#ethics">Ethics</a>
       <a href="#faq">FAQ</a>
-      <a href="#join">Join</a>
+      <a href="#join">Start free</a>
     </nav>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
   </div>
@@ -176,7 +176,7 @@ const html = `<!doctype html>
 
   ${section('faq', 'Frequently asked questions', 'Questions', '<div class="accordions">' + details('What is RedLab?', md((faqA || openrouter).slice(0, 1600)), true) + details('Is this legal?', '<p>RedLab teaches authorized security testing and defensive research only. You are responsible for complying with laws, terms of service and the scope of your engagement. This site is educational and is not legal advice.</p>') + details('Will you host my API keys?', '<p>No. RedLab is static and stores nothing. Any hands-on work is bring-your-own-key and client-side only. Never paste a personal or primary key into a browser tool you do not trust.</p>') + '</div>')}
 
-  ${section('join', 'Start learning', 'Get access', '<div class="join-card"><h3>The full curriculum is free.</h3><p>Work through the modules, run the exercises in an environment you control, and use the handbook to report what you find.</p><div class="cta-row"><a class="btn primary" href="https://github.com/yungprodigy150-ship-it/redlab/issues/new?title=RedLab%20access%20request" target="_blank" rel="noopener noreferrer">Request access</a><button class="btn disabled" disabled>Pro tier — coming soon</button></div><p class="fine">Payments are not enabled. The Pro tier button is a placeholder for a future paid offering.</p></div>', 'alt')}
+  ${section('join', 'Start learning', 'Free access', '<div class="join-card"><h3>The full curriculum is free — no request needed.</h3><p>Read every module right here. No sign-up, no account, no email, no request to join. Work through the exercises in an environment you control, and use the handbook to report what you find.</p><div class="cta-row"><a class="btn primary" href="#curriculum">Open the curriculum</a><a class="btn ghost" href="#handbook">Read the handbook</a></div><p class="fine">Nothing is paywalled. The optional Pro tier is a placeholder for a future offering and is not enabled.</p></div>', 'alt')}
 
   <section class="section"><div class="wrap"><div class="section-head"><span class="kicker">Sources</span><h2>Where this comes from</h2></div><div class="prose"><ul>
     <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications</a></li>

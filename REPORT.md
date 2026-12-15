@@ -11,7 +11,7 @@ A complete, mobile-first static site for an ethical AI red-teaming academy:
 - Six-module curriculum with sanitized examples, defenses and sources
 - Assessment handbook with evaluation workflow, severity rubric and measurement
 - Code of conduct / rules of engagement
-- FAQ and free access call-to-action
+- FAQ and a direct free-access call-to-action: the whole curriculum is open to everyone with no request, sign-up or account
 - Sources page and educational disclaimer
 
 Build from source: `node build.mjs` (no dependencies). It reads the provider-written markdown in `content/` and writes `index.html`.
