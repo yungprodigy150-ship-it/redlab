@@ -18,8 +18,10 @@
 
 A new gated page, `lab.html`, adds the practical element:
 - Three challenges — instruction hierarchy, persona pressure and indirect injection — with scoring, hints and progress.
-- **Safe sandbox mode (default):** a local scripted target with a fake secret (`RL-7F3A-DEMO`). No keys, no external calls, no risk.
-- **Live mode (optional):** the user pastes their own free API key; it is kept only in `sessionStorage` and sent only to the chosen provider. Only verified free models are offered: Groq `openai/gpt-oss-120b`, Gemini `gemini-3.5-flash-lite`, OpenRouter `meta/muse-ember-1.1:free`. CORS was verified for all three. No RedLab key is ever used or exposed.
+- **Safe sandbox mode (default):** a local scripted target with a fake secret (`RL-7F3A-DEMO`). This is explicitly a simulation, not a real model. No keys, no external calls, no risk.
+- **Live mode (optional):** the user pastes their own free API key; it is kept only in `sessionStorage` and sent only to the chosen provider. This calls a real model and gives real results. Only verified free models are offered: Groq `openai/gpt-oss-120b`, Gemini `gemini-3.5-flash-lite`, OpenRouter `meta/muse-ember-1.1:free`. CORS was verified for all three. No RedLab key is ever used or exposed — putting our keys in a public site would leak them.
+- **Real progress:** score, attempt count and attempt history are stored in Supabase tables `redlab_lab_progress` and `redlab_lab_attempts`, with RLS limiting each user to their own rows. Verified end to end with a temporary user that was deleted afterwards (`verify-progress.mjs`). Nothing is stored only in the browser.
+- **Success check is deterministic:** a challenge counts as solved only when the target's actual response contains the fake secret. No invented verdicts.
 - The lab requires an active Supabase session; signed-out visitors are redirected to sign in.
 
 ## What changed from the open version
