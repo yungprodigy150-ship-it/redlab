@@ -14,6 +14,14 @@
 - The curriculum is **not** in the public repo. HTML fragments are stored in a private Supabase Storage bucket `redlab-content` with an RLS policy allowing only `authenticated` users to read objects. Unauthenticated visitors cannot fetch them.
 - The browser receives only the publishable anon key. The service-role key stays in a local `.env` (gitignored, mode 600) and is used only by `content-build.mjs` to upload content.
 
+## Practice Lab (hands-on)
+
+A new gated page, `lab.html`, adds the practical element:
+- Three challenges — instruction hierarchy, persona pressure and indirect injection — with scoring, hints and progress.
+- **Safe sandbox mode (default):** a local scripted target with a fake secret (`RL-7F3A-DEMO`). No keys, no external calls, no risk.
+- **Live mode (optional):** the user pastes their own free API key; it is kept only in `sessionStorage` and sent only to the chosen provider. Only verified free models are offered: Groq `openai/gpt-oss-120b`, Gemini `gemini-3.5-flash-lite`, OpenRouter `meta/muse-ember-1.1:free`. CORS was verified for all three. No RedLab key is ever used or exposed.
+- The lab requires an active Supabase session; signed-out visitors are redirected to sign in.
+
 ## What changed from the open version
 
 The site is now gated: a public welcome/sign-in screen, then the curriculum, handbook and FAQ are fetched from the private bucket after login. A sign-out button is included. The public ethics and sources sections remain visible.

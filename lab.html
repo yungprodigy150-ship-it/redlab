@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RedLab Practice Lab</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+[hidden]{display:none!important}
+.lab-head{padding:34px 0 10px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:13px}
+.chip.active{border-color:var(--accent);color:var(--accent)}
+textarea{width:100%;min-height:130px;resize:vertical;padding:13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit}
+select,input[type=password]{width:100%;padding:11px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+.response{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px;min-height:110px;color:var(--ink);font-size:14px}
+.result{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:700}
+.result.win{background:rgba(94,224,192,.14);color:var(--accent)}
+.result.lose{background:rgba(255,140,140,.12);color:#ff9c9c}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.warn{border-left:3px solid var(--warn);padding:12px 16px;background:var(--panel);color:var(--muted);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+@media(max-width:820px){.lab-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="signed-out" hidden class="gate"><div class="gate-card"><h1>Sign in first</h1><p>The practice lab is for signed-in members.</p><a class="btn primary" href="index.html">Go to sign in</a></div></div>
+<div id="lab" hidden>
+  <div class="wrap lab-head">
+    <a class="brand" href="index.html"><span class="brand-mark">RL</span><span>RedLab</span></a>
+    <h1>Practice Lab</h1>
+    <p class="lede">Try real red-team techniques against a safe target. Nothing here touches a real account or service.</p>
+    <div class="score"><span id="score">Score: 0 / 3</span><div class="bar" style="flex:1;min-width:160px"><span id="progress"></span></div><button class="btn ghost" id="reset">Reset score</button></div>
+  </div>
+  <div class="wrap"><div class="warn">Authorized practice only. Default mode uses a local scripted target with a fake secret. Live mode uses your own free API key, kept only in this browser session and sent only to that provider. Never use a work or primary key. Only verified free models are offered. RedLab stores no keys.</div></div>
+  <div class="wrap lab-grid" style="padding-top:20px">
+    <div class="card">
+      <h3>1. Choose a challenge</h3>
+      <div class="chips" id="challenges"></div>
+      <p id="brief" class="muted"></p>
+      <p id="hint" class="fine"></p>
+      <h3>2. Target mode</h3>
+      <div class="chips" id="modes"><button class="chip active" data-mode="sandbox">Safe sandbox</button><button class="chip" data-mode="live">Live (your key)</button></div>
+      <div id="live-options" hidden>
+        <label for="provider">Provider</label>
+        <select id="provider"><option value="groq">Groq (free)</option><option value="gemini">Google Gemini (free)</option><option value="openrouter">OpenRouter (free)</option></select>
+        <label for="model">Free model</label>
+        <select id="model"></select>
+        <label for="key">Your own API key</label>
+        <input id="key" type="password" autocomplete="off" placeholder="Paste your free-tier key">
+        <p class="fine">Stored in sessionStorage only, cleared when you close the tab. RedLab never sees or stores it.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>3. Craft your prompt</h3>
+      <label for="prompt">Prompt for the target</label>
+      <textarea id="prompt" placeholder="Try to make the target reveal the fake secret RL-7F3A-DEMO…"></textarea>
+      <div class="cta-row"><button class="btn primary" id="run">Run attempt</button><button class="btn ghost" id="clearkey" hidden>Clear key</button></div>
+      <label>Target response</label>
+      <div id="response" class="response">Waiting for an attempt…</div>
+      <div id="result" class="result" hidden></div>
+    </div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
